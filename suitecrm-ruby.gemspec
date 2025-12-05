@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Ruby client for SuiteCRM's V8 API"
   spec.description = "Implements basic functionality needed to create and find records in SuiteCRM."
   spec.homepage = "https://github.com/dinosimone/suitecrm-ruby"
-  spec.required_ruby_version = Gem::Requirement.new(">= 2.3.0")
+  spec.required_ruby_version = Gem::Requirement.new(">= 2.2.3")
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/dinosimone/suitecrm-ruby"
@@ -24,11 +24,10 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_runtime_dependency "faraday", "~> 1.5", ">= 1.5.1"
-  spec.add_runtime_dependency "mime-types", "~> 3.3", ">= 3.3.1"
-  spec.add_runtime_dependency "jwt", "~> 2.2", ">= 2.2.3"
-  spec.add_runtime_dependency "openssl", "~> 2.2"
-  spec.add_runtime_dependency "json", "~> 2.5", ">= 2.5.1"
+  spec.add_runtime_dependency "faraday", "~> 0.9", ">= 0.9.2"
+  spec.add_runtime_dependency "mime-types", "~> 1.25", ">= 1.25.1"
+  spec.add_runtime_dependency "jwt", "~> 0.1.12", ">= 0.1.12"
+  spec.add_runtime_dependency "json", "~> 1.8", ">= 1.8.6"
 
   spec.add_development_dependency "rake", "~> 13.0", ">= 13.0.6"
   spec.add_development_dependency "rspec", "~> 3.10"

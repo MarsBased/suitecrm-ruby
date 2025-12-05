@@ -75,13 +75,15 @@ class SuiteCRM::Connection
         @api_client_secret = SuiteCRM.configuration.client_secret
         @api_url = SuiteCRM.configuration.api_url
         @token_url = SuiteCRM.configuration.token_url
+        @username = SuiteCRM.configuration.username
+        @password = SuiteCRM.configuration.password
         @api_token = retrieve_token
       end
 
       ## Tests to see if token has expired
       t = @api_token.reverse.chomp("Bearer ".reverse).reverse
       decoded_token = JWT.decode t, nil, false
-      token_exp = decoded_token[0]["exp"]
+      token_exp = decoded_token["exp"]
       leeway = 60
       now = Time.now.to_i
       token_window = token_exp - leeway
@@ -97,9 +99,11 @@ class SuiteCRM::Connection
       response = Faraday.post(
         @token_url,
         {
-          grant_type: "client_credentials",
+          grant_type: "password",
           client_id: @api_client_id,
-          client_secret: @api_client_secret
+          client_secret: @api_client_secret,
+          username: @username,
+          password: @password
         }.to_json,
         "Content-Type" => "application/json"
       )

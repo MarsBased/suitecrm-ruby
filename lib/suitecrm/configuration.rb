@@ -5,6 +5,8 @@ module SuiteCRM
     attr_accessor :api_url
     attr_accessor :token_url
     attr_accessor :version
+    attr_accessor :username
+    attr_accessor :password
 
     def initialize
       @client_id = nil
@@ -12,6 +14,8 @@ module SuiteCRM
       @api_url = nil
       @token_url = nil
       @version = "V8"
+      @username = nil
+      @password = nil
     end
   end
 end

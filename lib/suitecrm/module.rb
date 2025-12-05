@@ -15,5 +15,9 @@ class SuiteCRM::Module
     def delete(name, id)
       SuiteCRM::Connection.delete "module/#{name}/#{id}"
     end
+
+    def list(name, params = {})
+      SuiteCRM::Connection.get "module/#{name}", params
+    end
   end
 end
