@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
 
   spec.add_runtime_dependency "faraday", "~> 0.9", ">= 0.9.2"
   spec.add_runtime_dependency "mime-types", "~> 1.25", ">= 1.25.1"
-  spec.add_runtime_dependency "jwt", "~> 0.1.12", ">= 0.1.12"
+  spec.add_runtime_dependency "jwt", "~> 2.1"
   spec.add_runtime_dependency "json", "~> 1.8", ">= 1.8.6"
 
   spec.add_development_dependency "rake", "~> 13.0", ">= 13.0.6"
