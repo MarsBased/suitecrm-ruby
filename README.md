@@ -26,12 +26,20 @@ Prior to using the API client, you will need to create a new API user as documen
 
 ```ruby
 SuiteCRM.configure do |config|
-  config.api_url = "http://[ip]/suite/Api/V8"
-  config.token_url = "http://[ip]/suite/Api/access_token"
+  config.api_url = "https://[host]/suite/Api/V8"
+  config.token_url = "https://[host]/suite/Api/access_token"
   config.client_id = "[client id]"
   config.client_secret = "[client secret]"
+  # Optional. With a username, the gem uses the OAuth password grant.
+  # Without one, it uses the client_credentials grant.
+  config.username = "[username]"
+  config.password = "[password]"
 end
 ```
+
+The gem warns when `token_url` does not use HTTPS. Call `SuiteCRM.reset` to clear the configuration and the cached token.
+
+Errors raise `SuiteCRM::ApiException`.
 
 ### Modules
 
@@ -39,6 +47,18 @@ end
 
 ```ruby
 SuiteCRM::Modules.get("Contacts")
+```
+
+#### Filter module records
+
+The gem sends the params as the JSON body of the GET request.
+
+```ruby
+SuiteCRM::Module.list(
+  "Contacts",
+  filter: { last_name: { eq: "Peterson" } },
+  page: { number: 1, size: 20 }
+)
 ```
 
 #### Get a single module record
@@ -127,13 +147,13 @@ SuiteCRM::Meta.get
 
 ## Development
 
-The project uses [mise](https://mise.jdx.dev/) for Ruby, environment variables, and tasks:
+The project follows the [MarsBased meta-tools guide](https://handbook.marsbased.com/guides/development/meta-tools-guide). It uses [mise](https://mise.jdx.dev/) for Ruby, environment variables, and tasks:
 
     $ mise install
     $ mise run setup
     $ mise run test
 
-`mise tasks` lists all the tasks. The specs replay the VCR cassettes in `fixtures/vcr_cassettes`. `.env.example` has the values that they need.
+The gem has no `dev` task: use `mise run console` for an IRB session with the gem loaded. `mise tasks` lists all the tasks. The specs replay the VCR cassettes in `fixtures/vcr_cassettes`. `.env.example` has the values that they need.
 
 ## Contributing
 
