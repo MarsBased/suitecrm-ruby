@@ -22,7 +22,7 @@ mise run ci                                # bundle exec rake: RuboCop, then RSp
 mise run console                           # bin/console
 ```
 
-- CI (`.github/workflows/ci.yml`) runs on each push without mise. It loads `.env.example` into the environment, runs `bundle exec rake`, loads the gem without Bundler, and checks that the built gem holds only `lib/` and `README.md`.
+- CI (`.github/workflows/ci.yml`) runs on each push without mise. It loads `.env.example` into the environment, runs `bundle exec rake`, and checks that the built gem holds only `lib/` and `README.md`. Then it installs the built gem and loads it outside the repository.
 - The lefthook pre-commit hook runs RuboCop with autocorrect on staged files. The pre-push hook runs the specs.
 - `.rubocop_todo.yml` holds the offenses of the old spec files only. Remove entries from it when you fix code. Do not add new entries.
 

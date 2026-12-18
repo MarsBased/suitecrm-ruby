@@ -24,8 +24,6 @@ jobs:
       - name: Load the spec settings from .env.example
         run: grep -E '^[A-Z_]+=' .env.example >> "$GITHUB_ENV"
       - run: bundle exec rake
-      - name: Load the gem without Bundler
-        run: ruby -Ilib -e 'require "suitecrm-ruby"'
       - name: Build the gem and check that it ships only the library
         run: |
           gem build suitecrm-ruby.gemspec
@@ -35,3 +33,7 @@ jobs:
             echo "The gem contains files outside lib/ and README.md." >&2
             exit 1
           fi
+      - name: Install the built gem and load it outside the repository
+        run: |
+          gem install --no-document ./suitecrm-*.gem
+          cd "$RUNNER_TEMP" && ruby -e 'require "suitecrm-ruby"; puts SuiteCRM::VERSION'
