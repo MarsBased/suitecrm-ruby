@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The same values as .env.example. The specs replay the VCR cassettes and make no real HTTP calls.
+    env:
+      API_URL: http://18.236.231.13/suite/Api/V8
+      TOKEN_URL: http://18.236.231.13/suite/Api/access_token
+      CLIENT_ID: client-id
+      CLIENT_SECRET: client-secret
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true # Reads .ruby-version
+      - run: bundle exec rake

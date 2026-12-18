@@ -1,0 +1,44 @@
+[settings]
+idiomatic_version_file_enable_tools = ["ruby"]
+
+[tools]
+lefthook = "2.1.9"
+
+[env]
+# API_URL, TOKEN_URL, CLIENT_ID and CLIENT_SECRET for the specs. See .env.example.
+_.file = ".env"
+
+[tasks.setup]
+description = "Fresh clone to a working gem: .env, gems, Git hooks. Safe to rerun"
+run = """
+set -e
+[ -f .env ] || cp .env.example .env
+bundle install
+lefthook install || echo "WARNING: lefthook did not install the Git hooks. Read the message above."
+"""
+
+[tasks.lint]
+description = "RuboCop on the whole gem"
+run = "bundle exec rubocop --parallel"
+
+[tasks."lint:fix"]
+description = "RuboCop with safe autocorrect"
+run = "bundle exec rubocop --autocorrect"
+
+[tasks."lint:staged"]
+description = "RuboCop with safe autocorrect on the files passed as arguments"
+# For the pre-commit hook. Without --force-exclusion, RuboCop also checks the excluded files.
+run = "bundle exec rubocop --autocorrect --force-exclusion"
+
+[tasks.test]
+description = "RSpec. Accepts files: mise run test spec/module_spec.rb:25"
+run = "bundle exec rspec"
+
+[tasks.ci]
+description = "The same checks that CI runs"
+run = "bundle exec rake"
+
+[tasks.console]
+description = "IRB with the gem loaded"
+raw = true
+run = "bin/console"

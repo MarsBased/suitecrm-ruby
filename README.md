@@ -125,18 +125,15 @@ SuiteCRM::Relationship.delete(
 SuiteCRM::Meta.get
 ```
 
-## Testing
+## Development
 
-Export environment variables
+The project uses [mise](https://mise.jdx.dev/) for Ruby, environment variables, and tasks:
 
-    $ export API_URL="http://1.1.1.1/suite/Api/V8"
-    $ export TOKEN_URL="http://1.1.1.1/suite/Api/access_token"
-    $ export CLIENT_ID="41fdff46..."
-    $ export CLIENT_SECRET="VjB_S2PICeQ..."
+    $ mise install
+    $ mise run setup
+    $ mise run test
 
-In developement, run the app using
-
-    $ rspec
+`mise tasks` lists all the tasks. The specs replay the VCR cassettes in `fixtures/vcr_cassettes`. `.env.example` has the values that they need.
 
 ## Contributing
 
