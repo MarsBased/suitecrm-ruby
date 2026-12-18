@@ -24,9 +24,8 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{^exe/}) { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
-  spec.add_runtime_dependency "faraday", ">= 0.9.2", "< 3"
-  spec.add_runtime_dependency "jwt", "~> 2.1"
-  spec.add_runtime_dependency "json", ">= 1.8.6", "< 3"
+  spec.add_runtime_dependency "faraday", "~> 2.0"
+  spec.add_runtime_dependency "jwt", "~> 2.10"
 
   spec.add_development_dependency "rake", "~> 13.0", ">= 13.0.6"
   spec.add_development_dependency "rspec", "~> 3.10"
