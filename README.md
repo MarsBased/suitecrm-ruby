@@ -51,7 +51,7 @@ SuiteCRM::Modules.get("Contacts")
 
 #### Filter module records
 
-The gem sends the params as the JSON body of the GET request.
+The gem sends the params of a GET request as a query string, such as `filter[last_name][eq]=Peterson`.
 
 ```ruby
 SuiteCRM::Module.list(

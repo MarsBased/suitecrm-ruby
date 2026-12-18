@@ -36,19 +36,27 @@ class SuiteCRM::Connection
 
     private
 
-    # GET also sends the params as a JSON body. The naiz importer depends on this for
-    # `page` and `filter`.
+    # GET sends the params as a query string, such as `filter[name][eq]=Acme`, as the
+    # SuiteCRM V8 docs show. The other methods send them as a JSON body.
     def request(method, endpoint, params = nil)
       response = connection.public_send(method) do |req|
         req.url endpoint
         req.headers["Content-Type"] = "application/json"
-        req.body = params.to_json unless params.nil?
+        add_params(req, method, params) unless params.nil?
       end
       JSON.parse(response.body)
     rescue SuiteCRM::ApiException
       raise
     rescue StandardError => e
       raise SuiteCRM::ApiException, e
+    end
+
+    def add_params(req, method, params)
+      if method == :get
+        req.params.update(params)
+      else
+        req.body = params.to_json
+      end
     end
 
     def connection

@@ -32,7 +32,7 @@ mise run console                           # bin/console
 - `SuiteCRM::Connection` (`lib/suitecrm/connection.rb`) is the only HTTP layer. It has class-level `get`, `post`, `patch`, and `delete`. Each call returns the parsed JSON body as a Hash.
 - `Module`, `Modules`, `Relationship`, and `Meta` are thin class-method wrappers. Each method only builds a V8 endpoint path and calls `Connection`. Callers pass JSON:API payloads (`{ data: { type:, id:, attributes: } }`) as plain hashes. `Modules.get` calls `Module.list`.
 - Any error in a request, including a body that is not JSON, becomes `SuiteCRM::ApiException`. HTTP error status codes with a JSON body do not raise; the caller gets the parsed error body.
-- `GET` requests send the params as a JSON body, not as a query string. The naiz importer sends `page` and `filter` this way. Do not change it without a test against a real SuiteCRM instance.
+- `GET` requests send the params as a query string (`filter[name][eq]=x`, `page[size]=20`), as the SuiteCRM V8 endpoint docs show. The SuiteCRM `ParamsMiddleware` merges the query and the parsed body, so the earlier JSON body on GET also worked.
 
 ### Authentication and state
 
