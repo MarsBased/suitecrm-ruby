@@ -2,55 +2,13 @@
 http_interactions:
 - request:
     method: post
-    uri: http://18.236.231.13/suite/Api/access_token
-    body:
-      encoding: UTF-8
-      string: '{"grant_type":"client_credentials","client_id":"41fdff46-0499-ade8-f4d5-60eefcd2d5d6","client_secret":"VjB_S2PICeQTCKYJYGS8Eys_3NAdYydItUGs4S36SzxKslPXFKFApMPPlc_k6ajD"}'
-    headers:
-      User-Agent:
-      - Faraday v1.5.1
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 21 Jul 2021 14:51:10 GMT
-      Server:
-      - Apache/2.4.41 (Ubuntu)
-      Access-Control-Allow-Origin:
-      - "*"
-      Access-Control-Allow-Methods:
-      - POST, GET, OPTIONS, PUT, DELETE
-      Access-Control-Allow-Headers:
-      - Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With
-      Pragma:
-      - no-cache
-      Cache-Control:
-      - no-store
-      Content-Length:
-      - '834'
-      Content-Type:
-      - application/json; charset=UTF-8
-    body:
-      encoding: UTF-8
-      string: '{"token_type":"Bearer","expires_in":3600,"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjZiMTQ5NTE0NzYyOGNhYzY2OTA4NDEwZmY5OGUxMTcyMmYxMTk1ZWM5MGM2YjQ4YTJhYjBlNjAzYjNmZDk4YTY4ZTVhNzA4NzY3NmUyZGUwIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiI2YjE0OTUxNDc2MjhjYWM2NjkwODQxMGZmOThlMTE3MjJmMTE5NWVjOTBjNmI0OGEyYWIwZTYwM2IzZmQ5OGE2OGU1YTcwODc2NzZlMmRlMCIsImlhdCI6MTYyNjg3OTA3MCwibmJmIjoxNjI2ODc5MDcwLCJleHAiOjE2MjY4ODI2NzAsInN1YiI6IiIsInNjb3BlcyI6W119.bSsXLPTEfDSiarxMK2jOOWEs1SK-c8ZQMwKBl43n0TZwtjN2OavjkG-Xstc9JDW4ujapJ9UoLTR-6a-BjIQA5VWreX_3LH3GYFc5MOo_kM0He84AU2JakI-va-GNji6k1_AZn2ry9jyYEgeuiU9ngcFylFuHpTQQMEpq7FYNPkdVrbUObNrHJBuN8Ee1fXn2-kR3D64YOUcRje_OaMvfIVlJvZE8wzBgX-ic-rZYqrzFXDg87y10GhkrwkFnuikrS838V_1EnjIG0nlBN72TlRwrb_p1sdyJ84WkPx-c2q4xnho25Szm4AAPjNCtLGMC7ddozZ_IFNrw5qr3eoQT_A"}'
-  recorded_at: Wed, 21 Jul 2021 14:51:10 GMT
-- request:
-    method: post
     uri: http://18.236.231.13/suite/Api/V8/module
     body:
       encoding: UTF-8
       string: '{"data":{"type":"Contacts","attributes":{"last_name":"Test Person"}}}'
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjZiMTQ5NTE0NzYyOGNhYzY2OTA4NDEwZmY5OGUxMTcyMmYxMTk1ZWM5MGM2YjQ4YTJhYjBlNjAzYjNmZDk4YTY4ZTVhNzA4NzY3NmUyZGUwIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiI2YjE0OTUxNDc2MjhjYWM2NjkwODQxMGZmOThlMTE3MjJmMTE5NWVjOTBjNmI0OGEyYWIwZTYwM2IzZmQ5OGE2OGU1YTcwODc2NzZlMmRlMCIsImlhdCI6MTYyNjg3OTA3MCwibmJmIjoxNjI2ODc5MDcwLCJleHAiOjE2MjY4ODI2NzAsInN1YiI6IiIsInNjb3BlcyI6W119.bSsXLPTEfDSiarxMK2jOOWEs1SK-c8ZQMwKBl43n0TZwtjN2OavjkG-Xstc9JDW4ujapJ9UoLTR-6a-BjIQA5VWreX_3LH3GYFc5MOo_kM0He84AU2JakI-va-GNji6k1_AZn2ry9jyYEgeuiU9ngcFylFuHpTQQMEpq7FYNPkdVrbUObNrHJBuN8Ee1fXn2-kR3D64YOUcRje_OaMvfIVlJvZE8wzBgX-ic-rZYqrzFXDg87y10GhkrwkFnuikrS838V_1EnjIG0nlBN72TlRwrb_p1sdyJ84WkPx-c2q4xnho25Szm4AAPjNCtLGMC7ddozZ_IFNrw5qr3eoQT_A
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -268,7 +226,7 @@ http_interactions:
       string: "{}"
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjZiMTQ5NTE0NzYyOGNhYzY2OTA4NDEwZmY5OGUxMTcyMmYxMTk1ZWM5MGM2YjQ4YTJhYjBlNjAzYjNmZDk4YTY4ZTVhNzA4NzY3NmUyZGUwIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiI2YjE0OTUxNDc2MjhjYWM2NjkwODQxMGZmOThlMTE3MjJmMTE5NWVjOTBjNmI0OGEyYWIwZTYwM2IzZmQ5OGE2OGU1YTcwODc2NzZlMmRlMCIsImlhdCI6MTYyNjg3OTA3MCwibmJmIjoxNjI2ODc5MDcwLCJleHAiOjE2MjY4ODI2NzAsInN1YiI6IiIsInNjb3BlcyI6W119.bSsXLPTEfDSiarxMK2jOOWEs1SK-c8ZQMwKBl43n0TZwtjN2OavjkG-Xstc9JDW4ujapJ9UoLTR-6a-BjIQA5VWreX_3LH3GYFc5MOo_kM0He84AU2JakI-va-GNji6k1_AZn2ry9jyYEgeuiU9ngcFylFuHpTQQMEpq7FYNPkdVrbUObNrHJBuN8Ee1fXn2-kR3D64YOUcRje_OaMvfIVlJvZE8wzBgX-ic-rZYqrzFXDg87y10GhkrwkFnuikrS838V_1EnjIG0nlBN72TlRwrb_p1sdyJ84WkPx-c2q4xnho25Szm4AAPjNCtLGMC7ddozZ_IFNrw5qr3eoQT_A
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -3468,7 +3426,7 @@ http_interactions:
                         "phone_work": "",
                         "phone_other": "",
                         "phone_fax": "",
-                        "email1": "alex.wieck@lexshares.com",
+                        "email1": "user@example.com",
                         "email2": "",
                         "invalid_email": "0",
                         "email_opt_out": "0",

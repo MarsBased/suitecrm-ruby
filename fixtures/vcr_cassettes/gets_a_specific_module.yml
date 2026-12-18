@@ -8,7 +8,7 @@ http_interactions:
       string: "{}"
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjI3OGQ0NjYyNmNiZTQ3OTg3NjNjY2QxYzk5MTRiYzcxZDkzMDRhNWM4ZTZkMWVmNzZlNDgyMDE2NmRlMmJhODI1YjI5YjhhODM3ODhkNDI2In0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiIyNzhkNDY2MjZjYmU0Nzk4NzYzY2NkMWM5OTE0YmM3MWQ5MzA0YTVjOGU2ZDFlZjc2ZTQ4MjAxNjZkZTJiYTgyNWIyOWI4YTgzNzg4ZDQyNiIsImlhdCI6MTYyNjgwNTQ2MiwibmJmIjoxNjI2ODA1NDYyLCJleHAiOjE2MjY4MDkwNjIsInN1YiI6IiIsInNjb3BlcyI6W119.rU7E_ZMDLwYvCdFGPMpoKoYJI9TiBz8Cwdj3e-Rb4aJl-5Ay3bzAGnn5_syWa0XARakPez3cR3lTS3kf3GnGMhdf_tuXG4i-NCQB-vzW8Ci-ITbSE4x99uR1_JY958mg-uYtxi6Vbrxa7X6c-Bs9UDL6XQKJrESNUC05yXtlYPVS0LS7hgwEUIzQ6FBsA3O1ZOEsKzigaoi5VxOs5ZdL8xn9fRtxs8iFnKlGFWDEA_isYS0LUFlNHANY-HnXBxzhKGlCWGTWW0Ja-jaw1LfC-FMEkg4PYUDf__Fbmf21cY429jrAyZVXEAosq6LSSB_WjwuU-RY5AVvi84dFuigBdw
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -226,7 +226,7 @@ http_interactions:
       string: "{}"
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6ImM2ZWZlNjdiYWVjNzI2ZTIzOTBhODY0NzI5Zjg5ZGVmOGI1ZDU4ZDVmNjVlYWQ4ZDcxNGI2ODhhOTY4N2FmNjg0ZGIyNzljZWU4ZDhiM2M5In0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiJjNmVmZTY3YmFlYzcyNmUyMzkwYTg2NDcyOWY4OWRlZjhiNWQ1OGQ1ZjY1ZWFkOGQ3MTRiNjg4YTk2ODdhZjY4NGRiMjc5Y2VlOGQ4YjNjOSIsImlhdCI6MTYyNjgwODgyMCwibmJmIjoxNjI2ODA4ODIwLCJleHAiOjE2MjY4MTI0MjAsInN1YiI6IiIsInNjb3BlcyI6W119.lJgPU-fSKofGmG3LcGQQVWyt28tTcMpjN6cxxxBuWeuogidrchZn_X1Lev-r2Uh9-qCQhX2N-GEZcIX6fUb_58ndNyMyhAmczLwEpB-3P7dYGLc9cByN1mcoRbKNiur5bF_qNm2H-1O2T3VL6LJCfTOOVW-m7R0aFKByMtMKV5tnMmslIKzZEmREGvZnq73npO35V9jQbSbW2iD8UEUhdfeI7OLX3M0lQIeEi1ERTSeOrTRybAyydpqIJ88SPsc5VsUyPaJ3N9eup4uCnXiFGRR0THTiUPUSXwt19i0nuZETTNs2_IT-MK7xFnb64_NylyqUOw5rVVAuhoJjM9yPuQ
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -444,7 +444,7 @@ http_interactions:
       string: "{}"
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6Ijg1ZTk5NWZmN2IxZTgyNGVhNGJlYjg5NjYxYWE5Mjc3OTkzYjhmOGIxNWVhNWYyODdlNjUyNDkwOTdhZGQ3ZmI5YjVjZWM2YmQ5YzIxY2RmIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiI4NWU5OTVmZjdiMWU4MjRlYTRiZWI4OTY2MWFhOTI3Nzk5M2I4ZjhiMTVlYTVmMjg3ZTY1MjQ5MDk3YWRkN2ZiOWI1Y2VjNmJkOWMyMWNkZiIsImlhdCI6MTYyNjgwODg2NywibmJmIjoxNjI2ODA4ODY3LCJleHAiOjE2MjY4MTI0NjcsInN1YiI6IiIsInNjb3BlcyI6W119.ND-ras3brY1XpuYLpJH_u5wQ86UD8SrOfRkdilb8xl4Te1GijM6nzbwkJghaRpkgVpOfzz_XWrbT5j1nyfjhaFw9OhgPcBtmkolrWt4t3iQ_0a_zuNOikfG-vz-6osnEFbIVJuFhFTlpXRPugr0kVymMvTTHINSR7JBPwF3eLy24JzCb5SPYhVGzqBr2HOhrkbWGOdJ-YcUOYxpw86GMttlaOAupgbTIP56_VJbWdt9v6SXt8gM6IfBuKIiObmlCiYu3R_F43ogsqrGvSw0MQm7UC-6kHgDq2f4bE6cmjm8By2Fgpf86hrh-Nd7LsvU79XdJ2XoToBlFDYXWg-_XBg
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -662,7 +662,7 @@ http_interactions:
       string: "{}"
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6ImUxMGFmYWY5MzJhZDU5NzU0NzA3MzZjNzBkY2I0YTIxZWRjNGQ1NWE1NzEzMjU2YmRiOTIzMjM5MDk3NWY1ZjcyM2VmYjBkMzgxMDU2NGQzIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiJlMTBhZmFmOTMyYWQ1OTc1NDcwNzM2YzcwZGNiNGEyMWVkYzRkNTVhNTcxMzI1NmJkYjkyMzIzOTA5NzVmNWY3MjNlZmIwZDM4MTA1NjRkMyIsImlhdCI6MTYyNjg3OTAyNywibmJmIjoxNjI2ODc5MDI3LCJleHAiOjE2MjY4ODI2MjcsInN1YiI6IiIsInNjb3BlcyI6W119.LHBpzguP9CQSbGENlhUJR4TeY8mw9aN-T1usv3m6vjohEunK7KYEpOzgRFrRpQsg3jipnLGEJoZy8YI__hLmxIxEl5YTrQWk5_-ISbDr9tEerk_u58oukF3r0TTETa87A_-J7OTu8tTMOdzxXBNE_V3lTHrWer3yTpTzQKi9SGSPIDZWoEWJY08zJxJQikseVqgGsF0VyVmK7tSE7_v8aTzOTwuJrmrkA9RPznq22kogQKSnFC4c-BtLyVVh_Yq_brgMjzJWrmjckmvt3RRk_bxmkie5e97ZX0_BUd9KjhQ0l4JpEnmDfTJtCEqxRFEeyJj1p5oMVO2ionRVlNgGjw
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -874,55 +874,13 @@ http_interactions:
   recorded_at: Wed, 21 Jul 2021 14:50:27 GMT
 - request:
     method: post
-    uri: http://18.236.231.13/suite/Api/access_token
-    body:
-      encoding: UTF-8
-      string: '{"grant_type":"client_credentials","client_id":"41fdff46-0499-ade8-f4d5-60eefcd2d5d6","client_secret":"VjB_S2PICeQTCKYJYGS8Eys_3NAdYydItUGs4S36SzxKslPXFKFApMPPlc_k6ajD"}'
-    headers:
-      User-Agent:
-      - Faraday v1.5.1
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Wed, 21 Jul 2021 16:01:33 GMT
-      Server:
-      - Apache/2.4.41 (Ubuntu)
-      Access-Control-Allow-Origin:
-      - "*"
-      Access-Control-Allow-Methods:
-      - POST, GET, OPTIONS, PUT, DELETE
-      Access-Control-Allow-Headers:
-      - Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With
-      Pragma:
-      - no-cache
-      Cache-Control:
-      - no-store
-      Content-Length:
-      - '834'
-      Content-Type:
-      - application/json; charset=UTF-8
-    body:
-      encoding: UTF-8
-      string: '{"token_type":"Bearer","expires_in":3600,"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjM2NjVmOWYzN2UxMjRjNDg3ODZlNjVhMWZkZjBiYmQ5Y2UxZDhmMjFjZjUxZDRlYTA3NWM3Y2U0YzJmMzEwNmRiYWExMjZlOTlkOWQyOWYzIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiIzNjY1ZjlmMzdlMTI0YzQ4Nzg2ZTY1YTFmZGYwYmJkOWNlMWQ4ZjIxY2Y1MWQ0ZWEwNzVjN2NlNGMyZjMxMDZkYmFhMTI2ZTk5ZDlkMjlmMyIsImlhdCI6MTYyNjg4MzI5MywibmJmIjoxNjI2ODgzMjkzLCJleHAiOjE2MjY4ODY4OTMsInN1YiI6IiIsInNjb3BlcyI6W119.JYOlhp9Jn2DHJJpIXAC-2w4bX3MMaglDpsNhMGIeQihOgGmj5YNAuzZ8dkfbPu6NMsx_bHZOz6qXst8Je4PF4k4smnBDvFvNHx18gvs6po_8_q_TW8Io3sJfeQaZAjiTWLODPe-tsHrJPKFkX0b0birzFWrHo4nvny7V4KW6FI059eQTpoo76KtL579AN2mm14YelQGcLzwRp5IUoFccWIgS6prPGJYcgJR_Aihyo50NmvELcAoU3ZlzsMdLnFBcA18rD2uikDkfGOqShQBYIUNiQlHxcZmSOfptekDuElBCRtnJXkyToi95hL-Pgg5VCdFx2fEuIcjeoZTwmOZYWQ"}'
-  recorded_at: Wed, 21 Jul 2021 16:01:33 GMT
-- request:
-    method: post
     uri: http://18.236.231.13/suite/Api/V8/module
     body:
       encoding: UTF-8
       string: '{"data":{"type":"Contacts","attributes":{"last_name":"API Tester"}}}'
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjM2NjVmOWYzN2UxMjRjNDg3ODZlNjVhMWZkZjBiYmQ5Y2UxZDhmMjFjZjUxZDRlYTA3NWM3Y2U0YzJmMzEwNmRiYWExMjZlOTlkOWQyOWYzIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiIzNjY1ZjlmMzdlMTI0YzQ4Nzg2ZTY1YTFmZGYwYmJkOWNlMWQ4ZjIxY2Y1MWQ0ZWEwNzVjN2NlNGMyZjMxMDZkYmFhMTI2ZTk5ZDlkMjlmMyIsImlhdCI6MTYyNjg4MzI5MywibmJmIjoxNjI2ODgzMjkzLCJleHAiOjE2MjY4ODY4OTMsInN1YiI6IiIsInNjb3BlcyI6W119.JYOlhp9Jn2DHJJpIXAC-2w4bX3MMaglDpsNhMGIeQihOgGmj5YNAuzZ8dkfbPu6NMsx_bHZOz6qXst8Je4PF4k4smnBDvFvNHx18gvs6po_8_q_TW8Io3sJfeQaZAjiTWLODPe-tsHrJPKFkX0b0birzFWrHo4nvny7V4KW6FI059eQTpoo76KtL579AN2mm14YelQGcLzwRp5IUoFccWIgS6prPGJYcgJR_Aihyo50NmvELcAoU3ZlzsMdLnFBcA18rD2uikDkfGOqShQBYIUNiQlHxcZmSOfptekDuElBCRtnJXkyToi95hL-Pgg5VCdFx2fEuIcjeoZTwmOZYWQ
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
@@ -1140,7 +1098,7 @@ http_interactions:
       string: "{}"
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjM2NjVmOWYzN2UxMjRjNDg3ODZlNjVhMWZkZjBiYmQ5Y2UxZDhmMjFjZjUxZDRlYTA3NWM3Y2U0YzJmMzEwNmRiYWExMjZlOTlkOWQyOWYzIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiIzNjY1ZjlmMzdlMTI0YzQ4Nzg2ZTY1YTFmZGYwYmJkOWNlMWQ4ZjIxY2Y1MWQ0ZWEwNzVjN2NlNGMyZjMxMDZkYmFhMTI2ZTk5ZDlkMjlmMyIsImlhdCI6MTYyNjg4MzI5MywibmJmIjoxNjI2ODgzMjkzLCJleHAiOjE2MjY4ODY4OTMsInN1YiI6IiIsInNjb3BlcyI6W119.JYOlhp9Jn2DHJJpIXAC-2w4bX3MMaglDpsNhMGIeQihOgGmj5YNAuzZ8dkfbPu6NMsx_bHZOz6qXst8Je4PF4k4smnBDvFvNHx18gvs6po_8_q_TW8Io3sJfeQaZAjiTWLODPe-tsHrJPKFkX0b0birzFWrHo4nvny7V4KW6FI059eQTpoo76KtL579AN2mm14YelQGcLzwRp5IUoFccWIgS6prPGJYcgJR_Aihyo50NmvELcAoU3ZlzsMdLnFBcA18rD2uikDkfGOqShQBYIUNiQlHxcZmSOfptekDuElBCRtnJXkyToi95hL-Pgg5VCdFx2fEuIcjeoZTwmOZYWQ
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:

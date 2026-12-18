@@ -2,55 +2,13 @@
 http_interactions:
 - request:
     method: post
-    uri: http://18.236.231.13/suite/Api/access_token
-    body:
-      encoding: UTF-8
-      string: '{"grant_type":"client_credentials","client_id":"41fdff46-0499-ade8-f4d5-60eefcd2d5d6","client_secret":"VjB_S2PICeQTCKYJYGS8Eys_3NAdYydItUGs4S36SzxKslPXFKFApMPPlc_k6ajD"}'
-    headers:
-      User-Agent:
-      - Faraday v1.5.1
-      Content-Type:
-      - application/json
-      Accept-Encoding:
-      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
-      Accept:
-      - "*/*"
-  response:
-    status:
-      code: 200
-      message: OK
-    headers:
-      Date:
-      - Tue, 20 Jul 2021 18:24:10 GMT
-      Server:
-      - Apache/2.4.41 (Ubuntu)
-      Access-Control-Allow-Origin:
-      - "*"
-      Access-Control-Allow-Methods:
-      - POST, GET, OPTIONS, PUT, DELETE
-      Access-Control-Allow-Headers:
-      - Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With
-      Pragma:
-      - no-cache
-      Cache-Control:
-      - no-store
-      Content-Length:
-      - '834'
-      Content-Type:
-      - application/json; charset=UTF-8
-    body:
-      encoding: UTF-8
-      string: '{"token_type":"Bearer","expires_in":3600,"access_token":"eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjNkNGJhYjJjYzY2NGEwNjgxZDFjM2M1Nzk3OWI5MmQzZjVkNzc1ZjQyMDFlMDNiZWVlOGUyOGViYjY2NjA3YWM0YzRjMmMzNTM1N2FiNTFjIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiIzZDRiYWIyY2M2NjRhMDY4MWQxYzNjNTc5NzliOTJkM2Y1ZDc3NWY0MjAxZTAzYmVlZThlMjhlYmI2NjYwN2FjNGM0YzJjMzUzNTdhYjUxYyIsImlhdCI6MTYyNjgwNTQ1MCwibmJmIjoxNjI2ODA1NDUwLCJleHAiOjE2MjY4MDkwNTAsInN1YiI6IiIsInNjb3BlcyI6W119.q95RAynBiSurQeV8rSHCcZzf6mKNJPoHCX4b_XBOky0-vI4qcYN2WzaXqXhwIEezRT0MI0mElcSUfFxhOkmL5a4dSaC3kk8U8VSoIBa9BZuiSG7xCK5zGfcRL6uzWpvyCM6YC2gKOsJ7W9Yr56YBUKcrVBtu6guR0WiEtYPuNaotubDNUabDu1xmtxVtJxDaWjfosb5qzWSFFGTDYqCKUmkI2Jest7tVmLavc6ukffpTeQN-PeBx5XgAX3igPD8s3C4yZZh0irLyvmfKeEULe3NncCVeKjG3O2cmcxgZQjGBQUUj1Y25Y0C0oYjyNR012A0Nj9BmUImvJqbU3W4PAg"}'
-  recorded_at: Tue, 20 Jul 2021 18:24:10 GMT
-- request:
-    method: post
     uri: http://18.236.231.13/suite/Api/V8/module
     body:
       encoding: UTF-8
       string: '{"data":{"type":"Contacts","attributes":{"last_name":"API Tester"}}}'
     headers:
       Authorization:
-      - Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjM2NjVmOWYzN2UxMjRjNDg3ODZlNjVhMWZkZjBiYmQ5Y2UxZDhmMjFjZjUxZDRlYTA3NWM3Y2U0YzJmMzEwNmRiYWExMjZlOTlkOWQyOWYzIn0.eyJhdWQiOiI0MWZkZmY0Ni0wNDk5LWFkZTgtZjRkNS02MGVlZmNkMmQ1ZDYiLCJqdGkiOiIzNjY1ZjlmMzdlMTI0YzQ4Nzg2ZTY1YTFmZGYwYmJkOWNlMWQ4ZjIxY2Y1MWQ0ZWEwNzVjN2NlNGMyZjMxMDZkYmFhMTI2ZTk5ZDlkMjlmMyIsImlhdCI6MTYyNjg4MzI5MywibmJmIjoxNjI2ODgzMjkzLCJleHAiOjE2MjY4ODY4OTMsInN1YiI6IiIsInNjb3BlcyI6W119.JYOlhp9Jn2DHJJpIXAC-2w4bX3MMaglDpsNhMGIeQihOgGmj5YNAuzZ8dkfbPu6NMsx_bHZOz6qXst8Je4PF4k4smnBDvFvNHx18gvs6po_8_q_TW8Io3sJfeQaZAjiTWLODPe-tsHrJPKFkX0b0birzFWrHo4nvny7V4KW6FI059eQTpoo76KtL579AN2mm14YelQGcLzwRp5IUoFccWIgS6prPGJYcgJR_Aihyo50NmvELcAoU3ZlzsMdLnFBcA18rD2uikDkfGOqShQBYIUNiQlHxcZmSOfptekDuElBCRtnJXkyToi95hL-Pgg5VCdFx2fEuIcjeoZTwmOZYWQ
+      - "<AUTHORIZATION>"
       User-Agent:
       - Faraday v1.5.1
       Content-Type:
