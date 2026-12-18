@@ -9,7 +9,7 @@ Gem::Specification.new do |spec|
   spec.summary = "Ruby client for SuiteCRM's V8 API"
   spec.description = "Implements basic functionality needed to create and find records in SuiteCRM."
   spec.homepage = "https://github.com/dinosimone/suitecrm-ruby"
-  spec.required_ruby_version = Gem::Requirement.new(">= 2.2.3")
+  spec.required_ruby_version = Gem::Requirement.new(">= 3.3.14")
 
   spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "https://github.com/dinosimone/suitecrm-ruby"
