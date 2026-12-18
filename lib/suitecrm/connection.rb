@@ -82,7 +82,7 @@ class SuiteCRM::Connection
 
       ## Tests to see if token has expired
       t = @api_token.reverse.chomp("Bearer ".reverse).reverse
-      decoded_token = JWT.decode t, nil, false
+      decoded_token = JWT.decode(t, nil, false).first
       token_exp = decoded_token["exp"]
       leeway = 60
       now = Time.now.to_i
