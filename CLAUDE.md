@@ -4,11 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Ruby gem (`suitecrm-ruby`) that wraps the SuiteCRM V8 JSON:API. The gem has no Rails dependency. The repository has no `bin/dockerdev` and no Docker services.
+Ruby gem (`suitecrm-ruby`) that wraps the SuiteCRM V8 JSON:API. Its consumer is the naiz Rails app, whose Gemfile tracks this repository. The gem has no Rails dependency. The repository has no `bin/dockerdev` and no Docker services.
 
 ## Commands
 
 The project follows the MarsBased meta-tools guide: mise for Ruby, env, and tasks, and lefthook for Git hooks. Ruby comes from `.ruby-version`. `mise.toml` loads `.env`.
+
+Use the mise tasks. Do not call `bundle exec rspec` or `rubocop` directly.
 
 ```bash
 mise install                               # Ruby and lefthook
@@ -20,31 +22,30 @@ mise run ci                                # bundle exec rake: RuboCop, then RSp
 mise run console                           # bin/console
 ```
 
-- CI (`.github/workflows/ci.yml`) runs `bundle exec rake` without mise. The `Rakefile` default task runs `rubocop` and `spec`. The workflow repeats the `.env.example` values as `env`.
+- CI (`.github/workflows/ci.yml`) runs on each push without mise. It loads `.env.example` into the environment, runs `bundle exec rake`, loads the gem without Bundler, and checks that the built gem holds only `lib/` and `README.md`.
 - The lefthook pre-commit hook runs RuboCop with autocorrect on staged files. The pre-push hook runs the specs.
-- `.rubocop_todo.yml` holds the old offenses. Remove entries from it when you fix code. Do not add new entries.
+- `.rubocop_todo.yml` holds the offenses of the old spec files only. Remove entries from it when you fix code. Do not add new entries.
 
 ## Architecture
 
-- `lib/suitecrm-ruby.rb` is the entry point. It loads all files and exposes `SuiteCRM.configure`, `SuiteCRM.configuration`, and `SuiteCRM.reset`.
-- `SuiteCRM::Connection` (`lib/suitecrm/connection.rb`) is the only HTTP layer. It uses Faraday and has class-level `get`, `post`, `patch`, and `delete`. Each call returns the parsed JSON body as a Hash.
-- `Module`, `Modules`, `Relationship`, and `Meta` are thin class-method wrappers. Each method only builds a V8 endpoint path and calls `Connection`. Callers pass JSON:API payloads (`{ data: { type:, id:, attributes: } }`) as plain hashes.
-- Any Faraday error becomes `SuiteCRM::ApiException`. HTTP error status codes do not raise; the caller gets the parsed error body.
+- `lib/suitecrm-ruby.rb` is the entry point. It requires `suitecrm/version` first, because the other files use the compact `class SuiteCRM::X` form and need the `SuiteCRM` module to exist.
+- `SuiteCRM::Connection` (`lib/suitecrm/connection.rb`) is the only HTTP layer. It has class-level `get`, `post`, `patch`, and `delete`. Each call returns the parsed JSON body as a Hash.
+- `Module`, `Modules`, `Relationship`, and `Meta` are thin class-method wrappers. Each method only builds a V8 endpoint path and calls `Connection`. Callers pass JSON:API payloads (`{ data: { type:, id:, attributes: } }`) as plain hashes. `Modules.get` calls `Module.list`.
+- Any error in a request, including a body that is not JSON, becomes `SuiteCRM::ApiException`. HTTP error status codes with a JSON body do not raise; the caller gets the parsed error body.
+- `GET` requests send the params as a JSON body, not as a query string. The naiz importer sends `page` and `filter` this way. Do not change it without a test against a real SuiteCRM instance.
 
 ### Authentication and state
 
-- `Connection` gets an OAuth2 token from `token_url` with the `password` grant. It sends `client_id`, `client_secret`, `username`, and `password`.
-- `Connection` stores the token and the configuration values in class-level instance variables on the first request. A later change to `SuiteCRM.configuration` has no effect on `Connection` until the token is `nil` again. `SuiteCRM.reset` does not clear this state.
+- `Connection` gets an OAuth2 token from `token_url`. It uses the `password` grant when `username` is set, otherwise `client_credentials`.
+- A failed token request raises `SuiteCRM::ApiException` with the HTTP status and the OAuth error.
+- `Connection` reads `SuiteCRM.configuration` on each request. It keeps only the token, behind a mutex. `SuiteCRM.reset` clears the configuration and calls `Connection.reset!`.
 - Before each request, `Connection` decodes the JWT without verification. It gets a new token 60 seconds before `exp`.
-- `GET` requests also send the params as a JSON body, not as a query string.
+- `Connection` warns on stderr when `token_url` does not use HTTPS.
 
 ## Tests
 
 - Specs use RSpec with VCR and WebMock. Cassettes are in `fixtures/vcr_cassettes/`.
-- Each example uses `record: :none`. Thus specs replay cassettes only and make no real HTTP calls. A new example needs a new cassette, which you must record against a real SuiteCRM instance.
-- Specs read `API_URL`, `TOKEN_URL`, `CLIENT_ID`, and `CLIENT_SECRET` from `.env`. VCR matches on the method and URI, so the URLs in `.env.example` must match the cassettes.
-- The cassette tokens are expired. `spec_helper.rb` makes VCR ignore `TOKEN_URL` and stubs it with WebMock, which returns a token valid for one hour. Thus a new cassette needs no token request.
-
-## Known issues
-
-- `Module.list` and `Modules.get` call the same endpoint.
+- `spec_helper.rb` resets and configures the gem from `.env` before each example, and stubs `TOKEN_URL` with a token valid for one hour. VCR ignores `TOKEN_URL`, so cassettes never contain credentials.
+- The cassette examples use `record: :none`, so they make no real HTTP calls. A new cassette needs a real SuiteCRM instance. VCR replaces the `Authorization` header with `<AUTHORIZATION>`. Check new cassettes for personal data before you commit them.
+- VCR matches on the method and URI, so `API_URL` in `.env.example` must match the cassettes.
+- `connection_spec.rb` and `module_list_spec.rb` use WebMock stubs only, with no cassette.
