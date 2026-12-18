@@ -1,13 +1,15 @@
 min_version: 2.0.0
 
 pre-commit:
-  parallel: true
   skip:
     - merge
     - rebase
   jobs:
     - name: lint
-      glob: "*.{rb,rake,gemspec}"
+      glob:
+        - "*.{rb,rake,gemspec}"
+        - "Gemfile"
+        - "Rakefile"
       run: mise run lint:staged {staged_files}
       stage_fixed: true
 

@@ -1,9 +1,9 @@
 name: CI
 
+# Every branch push, so a branch gets checks before it has a pull request.
 on:
   push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,15 +16,22 @@ jobs:
   ci:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # The same values as .env.example. The specs replay the VCR cassettes and make no real HTTP calls.
-    env:
-      API_URL: http://18.236.231.13/suite/Api/V8
-      TOKEN_URL: http://18.236.231.13/suite/Api/access_token
-      CLIENT_ID: client-id
-      CLIENT_SECRET: client-secret
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           bundler-cache: true # Reads .ruby-version
+      - name: Load the spec settings from .env.example
+        run: grep -E '^[A-Z_]+=' .env.example >> "$GITHUB_ENV"
       - run: bundle exec rake
+      - name: Load the gem without Bundler
+        run: ruby -Ilib -e 'require "suitecrm-ruby"'
+      - name: Build the gem and check that it ships only the library
+        run: |
+          gem build suitecrm-ruby.gemspec
+          files=$(gem spec suitecrm-*.gem files)
+          echo "$files"
+          if echo "$files" | grep -vE '^(--- *|- (lib/.*\.rb|README\.md))$'; then
+            echo "The gem contains files outside lib/ and README.md." >&2
+            exit 1
+          fi

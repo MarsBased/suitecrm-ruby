@@ -9,3 +9,4 @@
 /tmp/
 mise.local.toml
 lefthook-local.yml
+*.gem
