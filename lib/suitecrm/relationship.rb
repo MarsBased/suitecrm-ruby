@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Reads, creates and deletes the relationships of a record.
 class SuiteCRM::Relationship
   class << self
     def get(name, id, related)

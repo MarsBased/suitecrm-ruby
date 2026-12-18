@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "spec_helper"
 
 describe SuiteCRM::Module do
@@ -39,14 +41,14 @@ describe SuiteCRM::Module do
       VCR.use_cassette "updates a module", record: :none do
         create_response = SuiteCRM::Module.create(@create_data)
         response = SuiteCRM::Module.update({
-          data: {
-            type: "Contacts",
-            id: create_response["data"]["id"],
-            attributes: {
-              last_name: "API Tester 2"
-            }
-          }
-        })
+                                             data: {
+                                               type: "Contacts",
+                                               id: create_response["data"]["id"],
+                                               attributes: {
+                                                 last_name: "API Tester 2"
+                                               }
+                                             }
+                                           })
         expect(response["data"]["attributes"]["name"]).to eq("API Tester 2")
       end
     end

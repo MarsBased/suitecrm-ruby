@@ -11,3 +11,26 @@ AllCops:
     - "bin/**/*"
     - "fixtures/**/*"
     - "vendor/**/*"
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+# The gem uses compact class names, such as `class SuiteCRM::Connection`.
+Style/ClassAndModuleChildren:
+  EnforcedStyle: compact
+
+# The gem name requires lib/suitecrm-ruby.rb.
+Naming/FileName:
+  Exclude:
+    - "lib/suitecrm-ruby.rb"
+
+# The specs stay flat in spec/, one file per class.
+RSpec/SpecFilePathFormat:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Max: 10
+
+# A gem declares its development dependencies in the gemspec.
+Gemspec/DevelopmentDependencies:
+  EnforcedStyle: gemspec

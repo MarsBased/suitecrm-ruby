@@ -1,3 +1,6 @@
+# frozen_string_literal: true
+
+# Reads, creates, updates and deletes the records of a module.
 class SuiteCRM::Module
   class << self
     def get(name, id, params = {})
